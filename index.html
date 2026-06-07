@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulación interactiva de métodos numéricos aplicados a crisis de abastecimiento, precios y conflicto social. 7 módulos: sistemas lineales, EDOs, interpolación, integración, raíces, condicionamiento y dinámica social.">
+  <meta name="keywords" content="métodos numéricos, simulación, crisis, abastecimiento, interpolación, EDO, Runge-Kutta, Jacobi">
+  <meta name="author" content="Simulación Numérica de Crisis">
+  <title>Simulación Numérica de Crisis | Métodos Numéricos</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-xl" id="mainNav" aria-label="Navegación principal">
+  <div class="container-fluid px-3">
+
+    <a class="navbar-brand" href="#" id="navHome" data-section="inicio">
+      <div class="brand-icon">∑</div>
+      <span>NumCrisis</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="bi bi-list" style="color:#00d4ff;font-size:1.3rem"></i>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-xl-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#" data-section="inicio" id="nav-inicio"><i class="bi bi-house me-1"></i>Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="m1" id="nav-m1"><span class="badge-method badge-jacobi me-1">M1</span> Sistemas</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="m2" id="nav-m2"><span class="badge-method badge-euler me-1">M2</span> EDO-Reservas</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="m3" id="nav-m3"><span class="badge-method badge-lagrange me-1">M3</span> Interpolación</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="m4" id="nav-m4"><span class="badge-method badge-gauss me-1">M4</span> Integración</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="m5" id="nav-m5"><span class="badge-method badge-sor me-1">M5</span> Raíces</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="m6" id="nav-m6"><span class="badge-method badge-lu me-1">M6</span> Condicion.</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="m7" id="nav-m7"><span class="badge-method badge-rk4 me-1">M7</span> Dinámica</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="conclusiones" id="nav-conclusiones"><i class="bi bi-check2-circle me-1"></i>Conclusiones</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECCIÓN INICIO
+══════════════════════════════════════════════════════════ -->
+<section class="module-section active" id="sec-inicio">
+  <div class="container">
+
+    <!-- Hero -->
+    <div class="hero-section">
+      <div class="hero-badge"><i class="bi bi-graph-up-arrow"></i> Simulación Interactiva</div>
+      <h1 class="hero-title">Simulación Numérica de Crisis:<br>Abastecimiento, Precios<br>y Conflicto Social</h1>
+      <p class="hero-subtitle">
+        Aplicación de <strong style="color:#00d4ff">7 métodos numéricos</strong> para analizar y visualizar
+        fenómenos reales de escasez de carburantes, alzas de precios y dinámica social
+        usando matemáticas computacionales como herramienta objetiva de análisis.
+      </p>
+      <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <span class="badge-method badge-jacobi">Jacobi</span>
+        <span class="badge-method badge-rk4">RK4</span>
+        <span class="badge-method badge-splines">Splines</span>
+        <span class="badge-method badge-euler">Trapecio</span>
+        <span class="badge-method badge-newton">Newton</span>
+        <span class="badge-method badge-lu">LU</span>
+        <span class="badge-method badge-heun">Heun</span>
+      </div>
+    </div>
+
+    <!-- Cards de módulos -->
+    <div class="row g-3 pb-4">
+
+      <!-- M1 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card-glass module-card p-3" data-section="m1" role="button" tabindex="0"
+             style="--module-color:#00d4ff; --module-rgb:0,212,255"
+             aria-label="Ir al Módulo 1: Sistemas de ecuaciones lineales">
+          <div class="module-number">01</div>
+          <div class="module-icon"><i class="bi bi-grid-3x3-gap" style="color:#00d4ff"></i></div>
+          <h3 style="font-size:1rem;margin-bottom:.4rem">Sistemas de Ecuaciones Lineales</h3>
+          <p style="font-size:0.83rem;color:#64748b;margin-bottom:.75rem">
+            Optimización de distribución de carburantes y alimentos desde 3 plantas hacia 3 zonas.
+          </p>
+          <div class="d-flex flex-wrap gap-1">
+            <span class="badge-method badge-jacobi">Jacobi</span>
+            <span class="badge-method badge-gauss">Gauss-Seidel</span>
+            <span class="badge-method badge-sor">SOR</span>
+            <span class="badge-method badge-lu">LU</span>
+            <span class="badge-method badge-cg">Grad. Conj.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- M2 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card-glass module-card p-3" data-section="m2" role="button" tabindex="0"
+             style="--module-color:#ef4444; --module-rgb:239,68,68">
+          <div class="module-number" style="color:#ef4444">02</div>
+          <div class="module-icon" style="background:rgba(239,68,68,0.12);border-color:rgba(239,68,68,0.25)">
+            <i class="bi bi-fuel-pump" style="color:#ef4444"></i>
+          </div>
+          <h3 style="font-size:1rem;margin-bottom:.4rem">EDO: Vaciado de Reservas</h3>
+          <p style="font-size:0.83rem;color:#64748b;margin-bottom:.75rem">
+            Simulación del vaciado crítico de reservas de carburante con ecuaciones diferenciales.
+          </p>
+          <div class="d-flex flex-wrap gap-1">
+            <span class="badge-method badge-euler">Euler</span>
+            <span class="badge-method badge-heun">Heun</span>
+            <span class="badge-method badge-rk4">RK4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- M3 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card-glass module-card p-3" data-section="m3" role="button" tabindex="0"
+             style="--module-color:#ec4899; --module-rgb:236,72,153">
+          <div class="module-number" style="color:#ec4899">03</div>
+          <div class="module-icon" style="background:rgba(236,72,153,0.12);border-color:rgba(236,72,153,0.25)">
+            <i class="bi bi-graph-up" style="color:#ec4899"></i>
+          </div>
+          <h3 style="font-size:1rem;margin-bottom:.4rem">Interpolación de Precios</h3>
+          <p style="font-size:0.83rem;color:#64748b;margin-bottom:.75rem">
+            Reconstrucción de la curva de precios de alimentos a partir de datos dispersos.
+          </p>
+          <div class="d-flex flex-wrap gap-1">
+            <span class="badge-method badge-lagrange">Lagrange</span>
+            <span class="badge-method badge-newton">Newton</span>
+            <span class="badge-method badge-splines">Splines</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- M4 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card-glass module-card p-3" data-section="m4" role="button" tabindex="0"
+             style="--module-color:#3b82f6; --module-rgb:59,130,246">
+          <div class="module-number" style="color:#3b82f6">04</div>
+          <div class="module-icon" style="background:rgba(59,130,246,0.12);border-color:rgba(59,130,246,0.25)">
+            <i class="bi bi-calculator" style="color:#3b82f6"></i>
+          </div>
+          <h3 style="font-size:1rem;margin-bottom:.4rem">Integración Numérica</h3>
+          <p style="font-size:0.83rem;color:#64748b;margin-bottom:.75rem">
+            Costo acumulado familiar durante un mes de precios crecientes. Pérdida de poder adquisitivo.
+          </p>
+          <div class="d-flex flex-wrap gap-1">
+            <span class="badge-method badge-gauss">Trapecio</span>
+            <span class="badge-method badge-cg">Simpson 1/3</span>
+            <span class="badge-method badge-sor">Simpson 3/8</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- M5 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card-glass module-card p-3" data-section="m5" role="button" tabindex="0"
+             style="--module-color:#8b5cf6; --module-rgb:139,92,246">
+          <div class="module-number" style="color:#8b5cf6">05</div>
+          <div class="module-icon" style="background:rgba(139,92,246,0.12);border-color:rgba(139,92,246,0.25)">
+            <i class="bi bi-crosshair" style="color:#8b5cf6"></i>
+          </div>
+          <h3 style="font-size:1rem;margin-bottom:.4rem">Raíces de Ecuaciones</h3>
+          <p style="font-size:0.83rem;color:#64748b;margin-bottom:.75rem">
+            Umbrales críticos: día en que el gasto iguala al ingreso, punto de equilibrio de suministro.
+          </p>
+          <div class="d-flex flex-wrap gap-1">
+            <span class="badge-method badge-splines">Bisección</span>
+            <span class="badge-method badge-newton">Newton-R</span>
+            <span class="badge-method badge-lagrange">Secante</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- M6 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card-glass module-card p-3" data-section="m6" role="button" tabindex="0"
+             style="--module-color:#10b981; --module-rgb:16,185,129">
+          <div class="module-number" style="color:#10b981">06</div>
+          <div class="module-icon" style="background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.25)">
+            <i class="bi bi-broadcast" style="color:#10b981"></i>
+          </div>
+          <h3 style="font-size:1rem;margin-bottom:.4rem">Sistemas Mal Condicionados</h3>
+          <p style="font-size:0.83rem;color:#64748b;margin-bottom:.75rem">
+            Cómo un rumor (pequeña perturbación) puede colapsar la red de distribución. Número de condición κ(A).
+          </p>
+          <div class="d-flex flex-wrap gap-1">
+            <span class="badge-method badge-lu">κ(A) = ‖A‖·‖A⁻¹‖</span>
+            <span class="badge-method badge-jacobi">Gauss</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- M7 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card-glass module-card p-3" data-section="m7" role="button" tabindex="0"
+             style="--module-color:#f59e0b; --module-rgb:245,158,11">
+          <div class="module-number" style="color:#f59e0b">07</div>
+          <div class="module-icon" style="background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.25)">
+            <i class="bi bi-people" style="color:#f59e0b"></i>
+          </div>
+          <h3 style="font-size:1rem;margin-bottom:.4rem">Dinámica Social</h3>
+          <p style="font-size:0.83rem;color:#64748b;margin-bottom:.75rem">
+            Evolución de neutrales, manifestantes y mediadores con sistema de EDOs acopladas N-M-D.
+          </p>
+          <div class="d-flex flex-wrap gap-1">
+            <span class="badge-method badge-heun">Heun</span>
+            <span class="badge-method badge-rk4">RK4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conclusiones -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card-glass module-card p-3" data-section="conclusiones" role="button" tabindex="0"
+             style="--module-color:#94a3b8; --module-rgb:148,163,184">
+          <div class="module-number" style="color:#94a3b8">✓</div>
+          <div class="module-icon" style="background:rgba(148,163,184,0.12);border-color:rgba(148,163,184,0.25)">
+            <i class="bi bi-check2-circle" style="color:#94a3b8"></i>
+          </div>
+          <h3 style="font-size:1rem;margin-bottom:.4rem">Conclusiones</h3>
+          <p style="font-size:0.83rem;color:#64748b;margin-bottom:.75rem">
+            Síntesis de aprendizajes, comparación de métodos, limitaciones y reflexiones sobre la matemática aplicada.
+          </p>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+  </div><!-- /container -->
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     MÓDULO 1 — SISTEMAS LINEALES
+══════════════════════════════════════════════════════════ -->
+<section class="module-section" id="sec-m1">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Módulo 01 / Escenario A</div>
+      <h2 class="section-title">Sistemas de Ecuaciones Lineales</h2>
+      <p class="section-desc">Distribución óptima de carburantes y alimentos desde 3 plantas hacia 3 zonas geográficas (Norte, Centro, Sur). El sistema representa cantidades enviadas, costos y restricciones por posibles bloqueos.</p>
+    </div>
+
+    <div class="row g-3">
+      <!-- Panel de entrada -->
+      <div class="col-lg-5">
+        <div class="card-glass">
+          <div class="card-header d-flex align-items-center gap-2">
+            <i class="bi bi-sliders text-cyan"></i>
+            <span style="font-weight:600;font-size:0.9rem">Parámetros del Sistema</span>
+          </div>
+          <div class="card-body">
+
+            <!-- Matriz A -->
+            <div class="mb-3">
+              <label class="form-label">Matriz de coeficientes A (3×3)</label>
+              <div class="d-flex align-items-center gap-2">
+                <div class="matrix-bracket">[</div>
+                <div class="flex-grow-1">
+                  <div class="matrix-grid matrix-grid-3" id="m1_matA">
+                    <!-- Row 0 -->
+                    <input type="number" id="m1_a00" class="form-control matrix-input" value="8" step="0.1" aria-label="A[1][1]">
+                    <input type="number" id="m1_a01" class="form-control matrix-input" value="-1" step="0.1" aria-label="A[1][2]">
+                    <input type="number" id="m1_a02" class="form-control matrix-input" value="1" step="0.1" aria-label="A[1][3]">
+                    <!-- Row 1 -->
+                    <input type="number" id="m1_a10" class="form-control matrix-input" value="2" step="0.1" aria-label="A[2][1]">
+                    <input type="number" id="m1_a11" class="form-control matrix-input" value="9" step="0.1" aria-label="A[2][2]">
+                    <input type="number" id="m1_a12" class="form-control matrix-input" value="1" step="0.1" aria-label="A[2][3]">
+                    <!-- Row 2 -->
+                    <input type="number" id="m1_a20" class="form-control matrix-input" value="1" step="0.1" aria-label="A[3][1]">
+                    <input type="number" id="m1_a21" class="form-control matrix-input" value="2" step="0.1" aria-label="A[3][2]">
+                    <input type="number" id="m1_a22" class="form-control matrix-input" value="7" step="0.1" aria-label="A[3][3]">
+                  </div>
+                </div>
+                <div class="matrix-bracket">]</div>
+              </div>
+            </div>
+
+            <!-- Vector b -->
+            <div class="mb-3">
+              <label class="form-label">Vector b (términos independientes)</label>
+              <div class="matrix-grid matrix-grid-3">
+                <input type="number" id="m1_b0" class="form-control matrix-input" value="8" aria-label="b[1]">
+                <input type="number" id="m1_b1" class="form-control matrix-input" value="11" aria-label="b[2]">
+                <input type="number" id="m1_b2" class="form-control matrix-input" value="12" aria-label="b[3]">
+              </div>
+            </div>
+
+            <!-- Método -->
+            <div class="mb-3">
+              <label class="form-label" for="m1_method">Método numérico</label>
+              <select class="form-select" id="m1_method">
+                <option value="jacobi">Jacobi</option>
+                <option value="gauss">Gauss-Seidel</option>
+                <option value="sor">SOR (Successive Over-Relaxation)</option>
+                <option value="lu">Descomposición LU</option>
+                <option value="cg">Gradiente Conjugado</option>
+              </select>
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label" for="m1_tol">Tolerancia</label>
+                <input type="number" id="m1_tol" class="form-control" value="0.000001" step="any">
+              </div>
+              <div class="col-6">
+                <label class="form-label" for="m1_maxIter">Máx. iteraciones</label>
+                <input type="number" id="m1_maxIter" class="form-control" value="100" min="1">
+              </div>
+            </div>
+
+            <div id="m1_omega_row" style="display:none" class="mb-3">
+              <label class="form-label" for="m1_omega">Parámetro ω (omega) — SOR</label>
+              <input type="number" id="m1_omega" class="form-control" value="1.25" step="0.05" min="0.1" max="2">
+              <div class="form-text">Rango recomendado: 1.0 – 1.9. ω=1 equivale a Gauss-Seidel.</div>
+            </div>
+
+            <button class="btn-primary-custom w-100" id="m1_calcBtn" type="button">
+              <i class="bi bi-play-fill me-2"></i>Calcular
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel de resultados -->
+      <div class="col-lg-7">
+        <div id="m1_results" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     MÓDULO 2 — EDO RESERVAS
+══════════════════════════════════════════════════════════ -->
+<section class="module-section" id="sec-m2">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Módulo 02 / Escenario B</div>
+      <h2 class="section-title">Vaciado Crítico de Reservas de Carburante</h2>
+      <p class="section-desc">Simulación de cómo disminuye la reserva R(t) con la ecuación diferencial R'(t) = entrada(t) − consumo(t). Comparación simultánea de Euler, Heun y RK4.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-4">
+        <div class="card-glass">
+          <div class="card-header d-flex align-items-center gap-2">
+            <i class="bi bi-sliders text-cyan"></i>
+            <span style="font-weight:600;font-size:0.9rem">Parámetros</span>
+          </div>
+          <div class="card-body">
+            <div class="mb-3">
+              <label class="form-label" for="m2_R0">Reserva inicial R₀ (litros)</label>
+              <input type="number" id="m2_R0" class="form-control" value="10000" min="1">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="m2_entrada">Tasa de entrada (L/día)</label>
+              <input type="number" id="m2_entrada" class="form-control" value="500" min="0">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="m2_consumo">Consumo base diario (L/día)</label>
+              <input type="number" id="m2_consumo" class="form-control" value="800" min="0">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Factor de pánico: <span id="m2_panic_val" class="text-cyan">1.0x</span></label>
+              <input type="range" id="m2_panic" class="form-range" min="1" max="3" step="0.1" value="1.0">
+              <div class="form-text">1.0 = normal | 2.0 = doble consumo | 3.0 = pánico máximo</div>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label" for="m2_dias">Días a simular</label>
+                <input type="number" id="m2_dias" class="form-control" value="30" min="1" max="365">
+              </div>
+              <div class="col-6">
+                <label class="form-label" for="m2_h">Paso h (días)</label>
+                <input type="number" id="m2_h" class="form-control" value="1" step="0.1" min="0.01">
+              </div>
+            </div>
+            <button class="btn-primary-custom w-100" id="m2_simBtn" type="button">
+              <i class="bi bi-play-fill me-2"></i>Simular
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div id="m2_results" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     MÓDULO 3 — INTERPOLACIÓN
+══════════════════════════════════════════════════════════ -->
+<section class="module-section" id="sec-m3">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Módulo 03 / Escenario C</div>
+      <h2 class="section-title">Interpolación de Precios de Alimentos</h2>
+      <p class="section-desc">Reconstrucción continua de la curva de precios a partir de datos dispersos. Permite estimar el precio en cualquier día dentro del intervalo.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-4">
+        <div class="card-glass">
+          <div class="card-header d-flex align-items-center gap-2">
+            <i class="bi bi-table text-cyan"></i>
+            <span style="font-weight:600;font-size:0.9rem">Datos y Parámetros</span>
+          </div>
+          <div class="card-body">
+
+            <label class="form-label">Tabla de datos (Día, Precio Bs.)</label>
+            <div class="result-table-wrap mb-2">
+              <table class="result-table editable-table" style="min-width:200px">
+                <thead>
+                  <tr><th>Día</th><th>Precio (Bs.)</th><th></th></tr>
+                </thead>
+                <tbody id="m3_dataBody"></tbody>
+              </table>
+            </div>
+            <button class="btn-outline-custom mb-3 w-100" id="m3_addRow" type="button">
+              <i class="bi bi-plus me-1"></i>Agregar fila
+            </button>
+
+            <div class="mb-3">
+              <label class="form-label" for="m3_xquery">Consultar precio en el día</label>
+              <input type="number" id="m3_xquery" class="form-control" value="12" min="1">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="m3_method">Método de interpolación</label>
+              <select class="form-select" id="m3_method">
+                <option value="lagrange">Lagrange</option>
+                <option value="newton">Newton (Diferencias Divididas)</option>
+                <option value="splines">Splines Cúbicos Naturales</option>
+              </select>
+            </div>
+
+            <button class="btn-primary-custom w-100" id="m3_calcBtn" type="button">
+              <i class="bi bi-play-fill me-2"></i>Interpolar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div id="m3_results" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     MÓDULO 4 — INTEGRACIÓN
+══════════════════════════════════════════════════════════ -->
+<section class="module-section" id="sec-m4">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Módulo 04 / Escenario D</div>
+      <h2 class="section-title">Costo Acumulado y Pérdida del Poder Adquisitivo</h2>
+      <p class="section-desc">Cuánto gasta una familia durante un mes cuando los precios suben progresivamente. El gasto total = área bajo la curva de precios.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-4">
+        <div class="card-glass">
+          <div class="card-header d-flex align-items-center gap-2">
+            <i class="bi bi-sliders text-cyan"></i>
+            <span style="font-weight:600;font-size:0.9rem">Parámetros</span>
+          </div>
+          <div class="card-body">
+            <div class="mb-3">
+              <label class="form-label" for="m4_precios">Precios diarios (separados por coma)</label>
+              <textarea id="m4_precios" class="form-control" rows="4"
+                placeholder="8, 8.5, 9, 9.2, 9.8, 10, 10.5, 11, 11.3, 12, 12.5, 13, 13.2, 13.8, 14, 14.5, 15, 15.2, 15.8, 16, 16.5, 17, 17.3, 17.8, 18, 18.5, 19, 19.5, 20, 22"
+                style="font-family:'JetBrains Mono',monospace;font-size:0.8rem"></textarea>
+              <div class="form-text">Deja vacío para usar la curva generada del Módulo 3.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="m4_ingreso">Ingreso familiar mensual (Bs.)</label>
+              <input type="number" id="m4_ingreso" class="form-control" value="3000" min="1">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="m4_n">Número de subintervalos n</label>
+              <input type="number" id="m4_n" class="form-control" value="30" min="2">
+            </div>
+            <button class="btn-primary-custom w-100" id="m4_calcBtn" type="button">
+              <i class="bi bi-play-fill me-2"></i>Calcular gasto
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div id="m4_results" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     MÓDULO 5 — RAÍCES
+══════════════════════════════════════════════════════════ -->
+<section class="module-section" id="sec-m5">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Módulo 05 / Escenario E</div>
+      <h2 class="section-title">Raíces de Ecuaciones — Umbrales Críticos</h2>
+      <p class="section-desc">Encontrar puntos de equilibrio: el día en que el gasto iguala al ingreso, la tasa de reposición que equilibra el suministro, o el umbral de desestabilización social.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-4">
+        <div class="card-glass">
+          <div class="card-header d-flex align-items-center gap-2">
+            <i class="bi bi-function text-cyan"></i>
+            <span style="font-weight:600;font-size:0.9rem">Configuración</span>
+          </div>
+          <div class="card-body">
+
+            <!-- Escenarios predefinidos -->
+            <div class="mb-3">
+              <label class="form-label">Escenarios predefinidos</label>
+              <div class="d-flex gap-2 flex-wrap">
+                <button class="btn-scenario" id="m5_escGasto" type="button">💸 Gasto vs Ingreso</button>
+                <button class="btn-scenario" id="m5_escRepo"  type="button">⛽ Tasa Reposición</button>
+              </div>
+            </div>
+
+            <div class="separator"></div>
+
+            <div class="mb-3">
+              <label class="form-label" for="m5_fx">f(x) — Expresión matemática</label>
+              <input type="text" id="m5_fx" class="form-control"
+                value="x**2 - 4"
+                placeholder="Ej: x**2 - 4, sen(x) - 0.5">
+              <div class="form-text">Usa: x^2 → x**2, sen(x), cos(x), exp(x), ln(x), sqrt(x), pi, e</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="m5_method">Método</label>
+              <select class="form-select" id="m5_method">
+                <option value="biseccion">Bisección</option>
+                <option value="newton">Newton-Raphson</option>
+                <option value="secante">Secante</option>
+              </select>
+            </div>
+
+            <!-- Campos Bisección -->
+            <div id="m5_bisFields" class="mb-3">
+              <div class="row g-2">
+                <div class="col-6">
+                  <label class="form-label" for="m5_a">a (límite inferior)</label>
+                  <input type="number" id="m5_a" class="form-control" value="-3">
+                </div>
+                <div class="col-6">
+                  <label class="form-label" for="m5_b">b (límite superior)</label>
+                  <input type="number" id="m5_b" class="form-control" value="0">
+                </div>
+              </div>
+            </div>
+
+            <!-- Campos Newton -->
+            <div id="m5_nrFields" class="mb-3" style="display:none">
+              <label class="form-label" for="m5_x0">x₀ (punto inicial)</label>
+              <input type="number" id="m5_x0" class="form-control" value="1.5">
+              <label class="form-label mt-2" for="m5_fpx">f'(x) (opcional — deja vacío para derivada numérica)</label>
+              <input type="text" id="m5_fpx" class="form-control" placeholder="Ej: 2*x">
+            </div>
+
+            <!-- Campos Secante -->
+            <div id="m5_secFields" class="mb-3" style="display:none">
+              <div class="row g-2">
+                <div class="col-6">
+                  <label class="form-label" for="m5_x0_sec">x₀</label>
+                  <input type="number" id="m5_x0" class="form-control" value="1">
+                </div>
+                <div class="col-6">
+                  <label class="form-label" for="m5_x1">x₁</label>
+                  <input type="number" id="m5_x1" class="form-control" value="3">
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label" for="m5_tol">Tolerancia</label>
+                <input type="number" id="m5_tol" class="form-control" value="0.000001" step="any">
+              </div>
+              <div class="col-6">
+                <label class="form-label" for="m5_maxIter">Máx. iter.</label>
+                <input type="number" id="m5_maxIter" class="form-control" value="50">
+              </div>
+            </div>
+
+            <button class="btn-primary-custom w-100" id="m5_calcBtn" type="button">
+              <i class="bi bi-crosshair me-2"></i>Encontrar raíz
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div id="m5_results" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     MÓDULO 6 — CONDICIONAMIENTO
+══════════════════════════════════════════════════════════ -->
+<section class="module-section" id="sec-m6">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Módulo 06 / Escenario F</div>
+      <h2 class="section-title">Sistemas Mal Condicionados — Rumores y Pánico</h2>
+      <p class="section-desc">Cómo un pequeño rumor (perturbación δ) puede causar grandes cambios en la demanda. El número de condición κ(A) mide la sensibilidad del sistema a errores.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-5">
+        <div class="card-glass">
+          <div class="card-header d-flex align-items-center gap-2">
+            <i class="bi bi-sliders text-cyan"></i>
+            <span style="font-weight:600;font-size:0.9rem">Sistema y Perturbación</span>
+          </div>
+          <div class="card-body">
+
+            <label class="form-label">Matriz A (sistema base)</label>
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <div class="matrix-bracket">[</div>
+              <div class="flex-grow-1">
+                <div class="matrix-grid matrix-grid-3">
+                  <input type="number" id="m6_a00" class="form-control matrix-input" value="4">
+                  <input type="number" id="m6_a01" class="form-control matrix-input" value="3">
+                  <input type="number" id="m6_a02" class="form-control matrix-input" value="1">
+                  <input type="number" id="m6_a10" class="form-control matrix-input" value="3">
+                  <input type="number" id="m6_a11" class="form-control matrix-input" value="4">
+                  <input type="number" id="m6_a12" class="form-control matrix-input" value="2">
+                  <input type="number" id="m6_a20" class="form-control matrix-input" value="1">
+                  <input type="number" id="m6_a21" class="form-control matrix-input" value="2">
+                  <input type="number" id="m6_a22" class="form-control matrix-input" value="3">
+                </div>
+              </div>
+              <div class="matrix-bracket">]</div>
+            </div>
+
+            <label class="form-label">Vector b (demanda base)</label>
+            <div class="matrix-grid matrix-grid-3 mb-3">
+              <input type="number" id="m6_b0" class="form-control matrix-input" value="10">
+              <input type="number" id="m6_b1" class="form-control matrix-input" value="14">
+              <input type="number" id="m6_b2" class="form-control matrix-input" value="8">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Nivel de rumor δ: <span id="m6_rumor_val" class="text-cyan">0.0%</span></label>
+              <input type="range" id="m6_rumor" class="form-range" min="0" max="30" step="0.5" value="0">
+              <div class="d-flex justify-content-between" style="font-size:0.72rem;color:#475569">
+                <span>0% Sin rumor</span><span>5% Rumor medio</span><span>20% Pánico</span>
+              </div>
+            </div>
+
+            <button class="btn-primary-custom w-100" id="m6_simBtn" type="button">
+              <i class="bi bi-broadcast me-2"></i>Simular rumor
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div id="m6_results" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     MÓDULO 7 — DINÁMICA SOCIAL
+══════════════════════════════════════════════════════════ -->
+<section class="module-section" id="sec-m7">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Módulo 07 / Escenario G</div>
+      <h2 class="section-title">Difusión del Descontento Social — Modelo N-M-D</h2>
+      <p class="section-desc">Sistema de EDOs que modela la evolución de tres poblaciones: N(t) Neutrales, M(t) Manifestantes activos y D(t) Mediadores/actores de diálogo.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-4">
+        <div class="card-glass">
+          <div class="card-header d-flex align-items-center gap-2">
+            <i class="bi bi-people text-cyan"></i>
+            <span style="font-weight:600;font-size:0.9rem">Condiciones y Parámetros</span>
+          </div>
+          <div class="card-body">
+
+            <!-- Condiciones iniciales -->
+            <div class="mb-2">
+              <label class="form-label text-cyan">Condiciones iniciales</label>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-12">
+                <label class="form-label" for="m7_N0">N₀ (Neutrales)</label>
+                <input type="number" id="m7_N0" class="form-control" value="900" min="0">
+                <input type="range" id="m7_N0_sl" class="form-range" min="0" max="2000" step="10" value="900">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="m7_M0">M₀ (Manifestantes)</label>
+                <input type="number" id="m7_M0" class="form-control" value="80" min="0">
+                <input type="range" id="m7_M0_sl" class="form-range" min="0" max="1000" step="5" value="80">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="m7_D0">D₀ (Mediadores)</label>
+                <input type="number" id="m7_D0" class="form-control" value="20" min="0">
+                <input type="range" id="m7_D0_sl" class="form-range" min="0" max="200" step="1" value="20">
+              </div>
+            </div>
+
+            <!-- Parámetros -->
+            <div class="mb-2"><label class="form-label text-cyan">Parámetros del modelo</label></div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label" for="m7_a">a — Contagio</label>
+                <input type="number" id="m7_a" class="form-control" value="0.002" step="0.0001">
+                <input type="range" id="m7_a_sl" class="form-range" min="0" max="0.01" step="0.0001" value="0.002">
+              </div>
+              <div class="col-6">
+                <label class="form-label" for="m7_b">b — Retorno</label>
+                <input type="number" id="m7_b" class="form-control" value="0.05" step="0.001">
+                <input type="range" id="m7_b_sl" class="form-range" min="0" max="0.2" step="0.001" value="0.05">
+              </div>
+              <div class="col-6">
+                <label class="form-label" for="m7_c">c — Diálogo</label>
+                <input type="number" id="m7_c" class="form-control" value="0.003" step="0.0001">
+                <input type="range" id="m7_c_sl" class="form-range" min="0" max="0.02" step="0.0001" value="0.003">
+              </div>
+              <div class="col-6">
+                <label class="form-label" for="m7_k">k — Reacción</label>
+                <input type="number" id="m7_k" class="form-control" value="0.01" step="0.001">
+                <input type="range" id="m7_k_sl" class="form-range" min="0" max="0.1" step="0.001" value="0.01">
+              </div>
+              <div class="col-6">
+                <label class="form-label" for="m7_r">r — Desgaste</label>
+                <input type="number" id="m7_r" class="form-control" value="0.02" step="0.001">
+                <input type="range" id="m7_r_sl" class="form-range" min="0" max="0.1" step="0.001" value="0.02">
+              </div>
+              <div class="col-6">
+                <label class="form-label" for="m7_dias">Días</label>
+                <input type="number" id="m7_dias" class="form-control" value="60" min="1" max="365">
+              </div>
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label" for="m7_method">Método</label>
+                <select class="form-select" id="m7_method">
+                  <option value="rk4">RK4</option>
+                  <option value="heun">Heun</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label class="form-label" for="m7_h">Paso h</label>
+                <input type="number" id="m7_h" class="form-control" value="0.5" step="0.1" min="0.01">
+              </div>
+            </div>
+
+            <button class="btn-primary-custom w-100 mb-2" id="m7_simBtn" type="button">
+              <i class="bi bi-play-fill me-2"></i>Simular
+            </button>
+            <div class="d-flex gap-2">
+              <button class="btn-scenario flex-grow-1" id="m7_noMedBtn" type="button">
+                <i class="bi bi-x-circle me-1"></i>Sin mediadores
+              </button>
+              <button class="btn-scenario flex-grow-1" id="m7_dialogBtn" type="button">
+                <i class="bi bi-chat-dots me-1"></i>Diálogo efectivo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div id="m7_results" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CONCLUSIONES
+══════════════════════════════════════════════════════════ -->
+<section class="module-section" id="sec-conclusiones">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Conclusiones</div>
+      <h2 class="section-title">Síntesis y Reflexiones</h2>
+      <p class="section-desc">Lo aprendido, las limitaciones del modelo y el potencial de las matemáticas computacionales para comprender fenómenos sociales y económicos complejos.</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+      <div class="col-md-6 col-lg-4">
+        <div class="conclusion-card" style="--module-color:#00d4ff">
+          <div style="color:#00d4ff;font-size:1.5rem;margin-bottom:.75rem"><i class="bi bi-grid-3x3-gap"></i></div>
+          <h3 style="font-size:1rem;margin-bottom:.5rem">Módulo 1 — Sistemas Lineales</h3>
+          <p style="font-size:0.85rem;color:#64748b">
+            <strong style="color:#94a3b8">Método más útil:</strong> Gauss-Seidel para sistemas bien condicionados con diagonal dominante.<br>
+            <strong style="color:#94a3b8">LU:</strong> Más eficiente cuando se resuelven múltiples vectores b con la misma A.<br>
+            <strong style="color:#94a3b8">Aprendizaje:</strong> La convergencia depende fuertemente de la diagonal dominante.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="conclusion-card">
+          <div style="color:#ef4444;font-size:1.5rem;margin-bottom:.75rem"><i class="bi bi-fuel-pump"></i></div>
+          <h3 style="font-size:1rem;margin-bottom:.5rem">Módulo 2 — EDO Reservas</h3>
+          <p style="font-size:0.85rem;color:#64748b">
+            <strong style="color:#94a3b8">Método más preciso:</strong> RK4 con error O(h⁴).<br>
+            <strong style="color:#94a3b8">Aprendizaje:</strong> El factor de pánico amplifica exponencialmente la tasa de vaciado, llevando al nivel crítico mucho antes de lo esperado.<br>
+            <strong style="color:#94a3b8">Limitación:</strong> El modelo asume tasa constante; la realidad es más dinámica.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="conclusion-card">
+          <div style="color:#ec4899;font-size:1.5rem;margin-bottom:.75rem"><i class="bi bi-graph-up"></i></div>
+          <h3 style="font-size:1rem;margin-bottom:.5rem">Módulo 3 — Interpolación</h3>
+          <p style="font-size:0.85rem;color:#64748b">
+            <strong style="color:#94a3b8">Método más útil:</strong> Splines cúbicos (suavidad y estabilidad).<br>
+            <strong style="color:#94a3b8">Lagrange:</strong> Simple pero propenso al fenómeno de Runge con muchos puntos.<br>
+            <strong style="color:#94a3b8">Aprendizaje:</strong> Con datos de precios reales dispersos, los splines capturan mejor la tendencia.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="conclusion-card">
+          <div style="color:#3b82f6;font-size:1.5rem;margin-bottom:.75rem"><i class="bi bi-calculator"></i></div>
+          <h3 style="font-size:1rem;margin-bottom:.5rem">Módulo 4 — Integración</h3>
+          <p style="font-size:0.85rem;color:#64748b">
+            <strong style="color:#94a3b8">Método más preciso:</strong> Simpson 1/3 (error O(h⁴) vs O(h²) del trapecio).<br>
+            <strong style="color:#94a3b8">Aprendizaje:</strong> El área bajo la curva de precios cuantifica objetivamente la pérdida de poder adquisitivo. En crisis reales esta pérdida puede superar el 100% del ingreso.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="conclusion-card">
+          <div style="color:#8b5cf6;font-size:1.5rem;margin-bottom:.75rem"><i class="bi bi-crosshair"></i></div>
+          <h3 style="font-size:1rem;margin-bottom:.5rem">Módulo 5 — Raíces</h3>
+          <p style="font-size:0.85rem;color:#64748b">
+            <strong style="color:#94a3b8">Más rápido:</strong> Newton-Raphson (orden ≈ 2) en pocas iteraciones.<br>
+            <strong style="color:#94a3b8">Más robusto:</strong> Bisección siempre converge si hay raíz.<br>
+            <strong style="color:#94a3b8">Aprendizaje:</strong> Los umbrales críticos (día del agotamiento económico) pueden calcularse con precisión matemática.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="conclusion-card">
+          <div style="color:#10b981;font-size:1.5rem;margin-bottom:.75rem"><i class="bi bi-broadcast"></i></div>
+          <h3 style="font-size:1rem;margin-bottom:.5rem">Módulo 6 — Condicionamiento</h3>
+          <p style="font-size:0.85rem;color:#64748b">
+            <strong style="color:#94a3b8">Aprendizaje clave:</strong> κ(A) > 100 implica que el sistema es frágil a rumores. Un rumor del 5% puede generar cambios del 50% en la distribución.<br>
+            <strong style="color:#94a3b8">Solución:</strong> Mejorar el diseño de la red de distribución para reducir κ(A).
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="conclusion-card">
+          <div style="color:#f59e0b;font-size:1.5rem;margin-bottom:.75rem"><i class="bi bi-people"></i></div>
+          <h3 style="font-size:1rem;margin-bottom:.5rem">Módulo 7 — Dinámica Social</h3>
+          <p style="font-size:0.85rem;color:#64748b">
+            <strong style="color:#94a3b8">Aprendizaje:</strong> El modelo N-M-D muestra que la mediación efectiva reduce drásticamente el pico de manifestantes.<br>
+            <strong style="color:#94a3b8">Sin mediadores:</strong> el conflicto se perpetúa.<br>
+            <strong style="color:#94a3b8">Limitación:</strong> El modelo es simplificado; la realidad social tiene más dimensiones.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-8">
+        <div class="conclusion-card">
+          <div style="color:#94a3b8;font-size:1.5rem;margin-bottom:.75rem"><i class="bi bi-lightbulb"></i></div>
+          <h3 style="font-size:1rem;margin-bottom:.5rem">Reflexión General</h3>
+          <p style="font-size:0.88rem;color:#64748b;line-height:1.8">
+            Los <strong style="color:#e2e8f0">métodos numéricos</strong> proporcionan herramientas matemáticas objetivas
+            para analizar fenómenos complejos sin necesidad de posicionamiento político.
+            <br><br>
+            Esta simulación demuestra que problemas aparentemente <em>sociales</em> — como el pánico ante
+            una escasez, el alza de precios o la protesta ciudadana — tienen una
+            <strong style="color:#00d4ff">estructura matemática modelable</strong> que permite predecir
+            comportamientos, identificar umbrales críticos y evaluar el efecto de decisiones.
+            <br><br>
+            <strong style="color:#e2e8f0">Mejoras posibles:</strong> incorporar modelos estocásticos (ruido aleatorio),
+            redes de distribución más complejas, datos reales de series de tiempo, y modelos
+            epidemiológicos extendidos para la dinámica social.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <p style="margin-bottom:.25rem">
+      <strong style="color:#00d4ff">Simulación Numérica de Crisis</strong>
+      — Métodos Numéricos Aplicados
+    </p>
+    <p style="font-size:0.75rem">
+      HTML5 · CSS3 · Vanilla JavaScript · Chart.js · Bootstrap 5 
+      | Publicable en GitHub Pages
+    </p>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════════════════ -->
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Chart.js + Plugin de anotaciones -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+
+<!-- Módulos propios -->
+<script src="js/utils.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/modulo1-sistemas.js"></script>
+<script src="js/modulo2-ode-reservas.js"></script>
+<script src="js/modulo3-interpolacion.js"></script>
+<script src="js/modulo4-integracion.js"></script>
+<script src="js/modulo5-raices.js"></script>
+<script src="js/modulo6-condicionamiento.js"></script>
+<script src="js/modulo7-ode-social.js"></script>
+
+<!-- ── Navegación SPA ─────────────────────────────────────── -->
+<script>
+(function () {
+  'use strict';
+
+  const sections = ['inicio', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'conclusiones'];
+
+  function showSection(id) {
+    // Ocultar todas
+    sections.forEach(s => {
+      const sec = document.getElementById(`sec-${s}`);
+      const nav = document.getElementById(`nav-${s}`);
+      if (sec) { sec.classList.remove('active'); }
+      if (nav) nav.classList.remove('active');
+    });
+
+    // Mostrar la seleccionada
+    const target = document.getElementById(`sec-${id}`);
+    const navEl  = document.getElementById(`nav-${id}`);
+    if (target) target.classList.add('active');
+    if (navEl)  navEl.classList.add('active');
+
+    // Scroll al inicio
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Guardar en URL hash
+    history.pushState(null, '', `#${id}`);
+  }
+
+  // Delegación de eventos en toda la página
+  document.addEventListener('click', function (e) {
+    const el = e.target.closest('[data-section]');
+    if (!el) return;
+    e.preventDefault();
+    const section = el.getAttribute('data-section');
+    if (sections.includes(section)) {
+      showSection(section);
+      // Cerrar navbar en móvil
+      const navCollapse = document.getElementById('navMenu');
+      if (navCollapse && navCollapse.classList.contains('show')) {
+        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navCollapse);
+        bsCollapse.hide();
+      }
+    }
+  });
+
+  // Soporte para tecla Enter en module cards
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      const el = e.target.closest('[data-section]');
+      if (el) el.click();
+    }
+  });
+
+  // Restaurar sección desde hash al cargar
+  document.addEventListener('DOMContentLoaded', function () {
+    const hash = window.location.hash.replace('#', '');
+    if (hash && sections.includes(hash)) {
+      showSection(hash);
+    } else {
+      showSection('inicio');
+    }
+  });
+
+  // Botón atrás/adelante del navegador
+  window.addEventListener('popstate', function () {
+    const hash = window.location.hash.replace('#', '');
+    if (hash && sections.includes(hash)) showSection(hash);
+  });
+})();
+</script>
+
+</body>
+</html>
